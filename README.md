@@ -5,7 +5,9 @@
 
 An AI agent, CLI, standalone EIP-3009 relayer, and live web inspector that pays for paid [Stoa agent services](https://stoadex.com/docs/agent-services) in **USDG** on **Robinhood Chain** (`eip155:4663`) using **HTTP 402 (`x402`)** and **EIP-3009 (`TransferWithAuthorization`)** — with **zero ETH required on the payer wallet**.
 
-![Stoa Gasless Agent Inspector](docs/inspector-preview.png)
+![Live Mainnet Gasless Payment Demo](docs/live-demo.gif)
+
+> **18.5s HD recording:** [docs/live-demo.mp4](docs/live-demo.mp4) · **Live Verified Screenshot:** [docs/inspector-preview.png](docs/inspector-preview.png)
 
 ## How It Works (Truly Gasless)
 
@@ -118,7 +120,8 @@ Verified live on **Robinhood Chain Mainnet (`eip155:4663`)** on **Dec 6, 2026**:
 
 - **Payer Wallet (0 ETH):** `0xB2593307722d26aDbAD0b2CeEF47Eefb4D3B4771` (`0 -> 0 ETH`, `0.074909 -> 0.064909 USDG`)
 - **Relayer Wallet (gas payer):** `0x45eC09F691496a694835271193E555aF61354913`
-- **Robinhood Chain Tx Hash:** [`0x538d963a61fe1a786f54ce4f0e151b514a81712c6e6ba18fc824973457314c33`](https://robinhoodchain.blockscout.com/tx/0x538d963a61fe1a786f54ce4f0e151b514a81712c6e6ba18fc824973457314c33) (Block `131406809`)
+- **Robinhood Chain Tx #1 (CLI live run):** [`0x538d963a61fe1a786f54ce4f0e151b514a81712c6e6ba18fc824973457314c33`](https://robinhoodchain.blockscout.com/tx/0x538d963a61fe1a786f54ce4f0e151b514a81712c6e6ba18fc824973457314c33) (Block `131406809`, `0 -> 0 ETH`, `0.074909 -> 0.064909 USDG`)
+- **Robinhood Chain Tx #2 (Workbench UI live demo):** [`0xb9585ec6eb8f773ed79d5f4dcfb7d909b18eea5c10c06c9b2a8cd332d5f84ac4`](https://robinhoodchain.blockscout.com/tx/0xb9585ec6eb8f773ed79d5f4dcfb7d909b18eea5c10c06c9b2a8cd332d5f84ac4) (Block `131423376`, `0 -> 0 ETH`, `0.064909 -> 0.054909 USDG`)
 - **Proof Header:** `X-Stoa-Pay: stoa3009:ed1bd215:a5b81fca4e686f63:131406760:0xB2593307722d26aDbAD0b2CeEF47Eefb4D3B4771`
 - **Service Called:** `GET https://stoadex.com/api/v1/services/example/brief?token=0x13E6993417616De724F2b337D65063f229e96718` -> **HTTP 200**
 
