@@ -1,6 +1,11 @@
 # Stoa Gasless Agent (Nomad × Stoa Bounty)
 
-An AI agent and CLI that pays for paid [Stoa agent services](https://stoadex.com/docs/agent-services) in **USDG** on **Robinhood Chain** (`eip155:4663`) using **HTTP 402 (`x402`)** and **EIP-3009 (`TransferWithAuthorization`)** — with **zero ETH required on the payer wallet**.
+[![CI](https://github.com/Zerox1001/stoa-gasless-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Zerox1001/stoa-gasless-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+An AI agent, CLI, standalone EIP-3009 relayer, and live web inspector that pays for paid [Stoa agent services](https://stoadex.com/docs/agent-services) in **USDG** on **Robinhood Chain** (`eip155:4663`) using **HTTP 402 (`x402`)** and **EIP-3009 (`TransferWithAuthorization`)** — with **zero ETH required on the payer wallet**.
+
+![Stoa Gasless Agent Inspector](docs/inspector-preview.png)
 
 ## How It Works (Truly Gasless)
 
