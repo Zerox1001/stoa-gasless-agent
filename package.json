@@ -11,6 +11,7 @@
     "agent": "tsx src/agent.ts",
     "ui": "tsx src/server.ts",
     "nomad": "tsx src/nomad.ts",
+    "verify": "tsx src/verify.ts",
     "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {

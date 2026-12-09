@@ -9,6 +9,18 @@ An AI agent, CLI, standalone EIP-3009 relayer, and live web inspector that pays 
 
 > **18.5s HD recording:** [docs/live-demo.mp4](docs/live-demo.mp4) · **Live Verified Screenshot:** [docs/inspector-preview.png](docs/inspector-preview.png)
 
+## Bounty Verification Quick-Check
+
+| Requirement | Proof / Location |
+| --- | --- |
+| **HTTP 402 (`x402`) + EIP-3009 Gasless Flow** | [src/x402.ts](src/x402.ts), [src/eip3009.ts](src/eip3009.ts), [src/client.ts](src/client.ts) |
+| **Zero-ETH Payer Wallet** | `0xB2593307722d26aDbAD0b2CeEF47Eefb4D3B4771` (`0 -> 0 ETH` on-chain) |
+| **Mainnet USDG Payment (CLI)** | [`0x538d963a...7314c33`](https://robinhoodchain.blockscout.com/tx/0x538d963a61fe1a786f54ce4f0e151b514a81712c6e6ba18fc824973457314c33) (`0.01 USDG`, Block `131406809`) |
+| **Mainnet USDG Payment (Web UI)** | [`0xb9585ec6...8f84ac4`](https://robinhoodchain.blockscout.com/tx/0xb9585ec6eb8f773ed79d5f4dcfb7d909b18eea5c10c06c9b2a8cd332d5f84ac4) (`0.01 USDG`, Block `131423376`) |
+| **One-Command On-Chain Verifier** | `npm run verify` ([src/verify.ts](src/verify.ts)) |
+| **Service Result + Recording** | HTTP 200 JSON brief below · [docs/live-demo.mp4](docs/live-demo.mp4) |
+| **CI & Tests** | `npm test` (9 tests passing) · [GitHub Actions CI](https://github.com/Zerox1001/stoa-gasless-agent/actions/workflows/ci.yml) |
+
 ## How It Works (Truly Gasless)
 
 ```text
@@ -43,10 +55,11 @@ An AI agent, CLI, standalone EIP-3009 relayer, and live web inspector that pays 
 npm install
 ```
 
-### 2. Run tests
+### 2. Run tests & verify mainnet proof on-chain
 
 ```bash
 npm test
+npm run verify
 ```
 
 ### 3. Dry-run against the live Stoa `402` endpoint (no wallet or funds needed)
@@ -160,6 +173,7 @@ Verified live on **Robinhood Chain Mainnet (`eip155:4663`)** on **Dec 6, 2026**:
 - `src/agent.ts` — OpenAI-compatible tool-calling AI agent (`npm run agent`)
 - `src/server.ts` & `public/index.html` — Live web inspector & standalone `POST /api/relay` server (`npm run ui`)
 - `src/nomad.ts` — Nomad bounty `enter` / `submit` API helper (`npm run nomad`)
+- `src/verify.ts` — One-command on-chain receipt & EIP-3009 gasless payment verifier (`npm run verify`)
 - `test/flow.test.ts` — Unit & integration tests
 
 ## Security
