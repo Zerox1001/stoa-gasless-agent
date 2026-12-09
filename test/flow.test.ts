@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { verifyTypedData, type Hex } from "viem";
+import { verifyTypedData, encodeEventTopics, encodeAbiParameters, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { callPaidStoaService } from "../src/client.js";
 import {
@@ -11,6 +11,7 @@ import {
 import { signUsdgAuthorization } from "../src/eip3009.js";
 import { buildNomadEnterMessage, buildNomadSubmitMessage } from "../src/nomad.js";
 import { validateRelayPayload } from "../src/server.js";
+import { parseGaslessTxLogs } from "../src/verify.js";
 import {
   buildStoaPayHeader,
   parseAndValidateX402Challenge,
@@ -201,4 +202,59 @@ test("validateRelayPayload accepts valid EIP-3009 payload and rejects forged sig
       }),
     /Invalid EIP-712 TransferWithAuthorization signature/,
   );
+});
+
+test("parseGaslessTxLogs decodes EIP-3009 AuthorizationUsed + Transfer and verifies gasless relayer", () => {
+  const payer = privateKeyToAccount(generatePrivateKey()).address;
+  const relayer = privateKeyToAccount(generatePrivateKey()).address;
+  const recipient = "0x198c5C93259BEacd55862B8bEA0474a78441f995";
+  const nonce = "0x93f9d6ee6b46f6c3cb6c6ef7e030269a1f3bc04f49ce7ffba4992b402cf39348" as Hex;
+
+  const authTopics = encodeEventTopics({
+    abi: [
+      {
+        type: "event",
+        name: "AuthorizationUsed",
+        inputs: [
+          { name: "authorizer", type: "address", indexed: true },
+          { name: "nonce", type: "bytes32", indexed: true },
+        ],
+      },
+    ],
+    eventName: "AuthorizationUsed",
+    args: { authorizer: payer, nonce },
+  });
+
+  const transferTopics = encodeEventTopics({
+    abi: [
+      {
+        type: "event",
+        name: "Transfer",
+        inputs: [
+          { name: "from", type: "address", indexed: true },
+          { name: "to", type: "address", indexed: true },
+          { name: "value", type: "uint256", indexed: false },
+        ],
+      },
+    ],
+    eventName: "Transfer",
+    args: { from: payer, to: recipient },
+  });
+
+  const transferData = encodeAbiParameters([{ type: "uint256" }], [10000n]);
+
+  const parsed = parseGaslessTxLogs(
+    [
+      { address: USDG_ADDRESS, topics: authTopics, data: "0x" },
+      { address: USDG_ADDRESS, topics: transferTopics, data: transferData },
+    ],
+    relayer,
+  );
+
+  assert.equal(parsed.payer, payer);
+  assert.equal(parsed.relayer, relayer);
+  assert.equal(parsed.recipient, recipient);
+  assert.equal(parsed.formattedUsdg, "0.01");
+  assert.equal(parsed.nonce, nonce);
+  assert.equal(parsed.isGasless, true);
 });
